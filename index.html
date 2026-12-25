@@ -61,6 +61,10 @@ h1{margin:0;font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;f
 .count b{display:block;font-size:28px;font-variant-numeric:tabular-nums}
 .count span{font-size:12px;color:var(--muted)}
 #go{display:none;margin:18px auto 0}
+h1,.big{background-image:repeating-linear-gradient(180deg,#fff 0,#fff .34em,var(--gold1) .39em,var(--gold2) 1.05em);filter:drop-shadow(0 2px 2px rgba(40,70,110,.55))}
+.big{background-image:repeating-linear-gradient(180deg,#fff 0,#fff .38em,var(--gold1) .43em,var(--gold2) 1.15em)}
+.box::before{content:"";position:absolute;left:-3px;right:-3px;top:-14px;height:36px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,70,110,.4));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 22Q2 8 14 10Q22 0 34 8Q44 2 54 9Q66 0 78 9Q94 5 100 22Q96 27 90 19Q86 17 82 19Q79 30 74 19Q60 16 46 20Q42 27 37 20Q22 17 14 20Q10 28 6 21Q2 25 0 22Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:28}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @keyframes pulse{50%{transform:scale(1.05)}}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
@@ -97,7 +101,7 @@ h1{margin:0;font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;f
 <h2 id="t1">🔔 إشعار سري</h2>
 <p>الهدية بتتجهز… استني شوية</p>
 <div class="timer" id="timer"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60"/></svg><b id="num" aria-live="polite">10</b></div>
-<button class="btn" id="open" type="button">افتحي أول درج 🎁</button>
+<button class="btn" id="open" type="button">افتحي أول دورج 🎁</button>
 </div>
 </div>
 
@@ -109,6 +113,7 @@ h1{margin:0;font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;f
 <button class="close" id="close" type="button">إغلاق</button>
 </div>
 </div>
+<canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="cf" aria-hidden="true"></canvas>
 
 <script>
@@ -130,6 +135,14 @@ var b=$('box1');b.classList.remove('go');void b.offsetWidth;b.classList.add('go'
 show('m1',true);clearInterval(timer);
 timer=setInterval(function(){left--;$('num').textContent=Math.max(left,0);
 if(left<=0){clearInterval(timer);$('timer').style.display='none';$('t1').nextElementSibling.textContent='الهدية جهزت';var o=$('open');o.style.display='block';o.focus();}},1000);};
+(function(){if(still){return;}
+var c=$('snow'),g=c.getContext('2d'),W,H,p=[],i;
+function size(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+size();window.addEventListener('resize',size);
+for(i=0;i<110;i++){p.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,v:.5+Math.random()*1.2,a:Math.random()*6});}
+(function fall(){g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.9)';g.shadowColor='rgba(40,70,110,.45)';g.shadowBlur=3;
+p.forEach(function(o){o.y+=o.v;o.a+=.015;o.x+=Math.sin(o.a)*.4;if(o.y>H+5){o.y=-5;o.x=Math.random()*W;}g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fill();});
+requestAnimationFrame(fall);})();})();
 function boom(){
 if(still){return;}
 var c=$('cf'),g=c.getContext('2d'),W=c.width=window.innerWidth,H=c.height=window.innerHeight,
