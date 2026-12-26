@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Secret Gift 🎁</title>
-<meta name="claude:search" content="صفحة كريسماس تفاعلية: عنوان Merry Christmas وزرار Start، ثم نافذة بعد تنازلي من 10 ثواني، وبعدها زرار يفتح مفاجأة مع احتفال وكونفيتي ورسالة تهنئة. فيها أشجار كريسماس وبابا نويل بيطير. تشبه بطاقات التهنئة التفاعلية.">
+<meta name="claude:search" content="صفحة هدية تفاعلية.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Mountains+of+Christmas:wght@700&display=swap">
 <style>
 :root{--bg1:#0e3322;--bg2:#050f0a;--ink:#fff7e6;--muted:#cfe3d6;--gold1:#ffe08a;--gold2:#f2a93b;--card:#143726;--line:rgba(255,255,255,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -84,57 +84,23 @@ h1,.big{background-image:repeating-linear-gradient(180deg,#fff 0,#fff .34em,var(
 <p>عايزة تعرفي اي دة؟ استني يوم الأحد اللي جاي</p>
 <div class="count" id="count"><div><b id="cd">00</b><span>يوم</span></div><div><b id="ch">00</b><span>ساعة</span></div><div><b id="cm">00</b><span>دقيقة</span></div><div><b id="cs">00</b><span>ثانية</span></div></div>
 <button class="btn" id="go" type="button">يلا بينا</button>
+<div id="lock" style="display:none;margin-top:16px"><p>اكتبي كلمة السر</p><input id="pw" type="text" autocomplete="off" autocapitalize="off" style="width:100%;margin-top:8px;padding:12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 18px Cairo,Tahoma,sans-serif;text-align:center"><button class="btn" id="ok" type="button" style="margin-top:14px">افتحي</button><p id="err" aria-live="polite"></p></div>
 </div>
 </div>
 <div class="woods" id="woods" aria-hidden="true"><div class="col l"><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span></div><div class="col r"><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span></div><div class="row"><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span><span>🎄</span></div></div>
 <div class="beam" aria-hidden="true"></div><i class="lamp" aria-hidden="true"></i>
-<div class="sky" aria-hidden="true"><div class="santa"><div class="bob"><span class="sl">🦌🦌<span class="sled">🛷<b>🎅</b></span></span></div></div></div>
-
-<main class="stage">
-<p class="secret" dir="ltr">🤫 Secret Gift</p>
-<h1 dir="ltr">Merry Christmas</h1>
-<button class="btn" id="start" type="button">Start</button>
-</main>
-
-<div class="modal" id="m1" role="dialog" aria-modal="true" aria-labelledby="t1">
-<div class="box" id="box1">
-<h2 id="t1">🔔 إشعار سري</h2>
-<p>الهدية بتتجهز… استني شوية</p>
-<div class="timer" id="timer"><svg viewBox="0 0 140 140" aria-hidden="true"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" cx="70" cy="70" r="60"/></svg><b id="num" aria-live="polite">10</b></div>
-<button class="btn" id="open" type="button">افتحي أول دورج 🎁</button>
-</div>
-</div>
-
-<div class="modal" id="m2" role="dialog" aria-modal="true" aria-labelledby="t2">
-<div class="box">
-<div class="emoji" aria-hidden="true">🎉</div>
-<h2 id="t2">يارب تكون عجبتك 💝</h2>
-<div class="big">Merry Christmas Ya Patata</div>
-<button class="close" id="close" type="button">إغلاق</button>
-</div>
-</div>
+<div id="secret"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <canvas id="cf" aria-hidden="true"></canvas>
-
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
 var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var timer=null;
-function show(id,on){$(id).classList.toggle('on',on)}
-var target=Date.parse('2026-12-27T09:00:00+02:00'),main=document.querySelector('main'),gt=null;
-main.inert=true;
+var target=Date.parse('2026-12-27T09:00:00+02:00'),gt=null;
 function tick(){var s=Math.max(0,Math.ceil((target-Date.now())/1000)),v={cd:Math.floor(s/86400),ch:Math.floor(s/3600)%24,cm:Math.floor(s/60)%60,cs:s%60},k;
 for(k in v){$(k).textContent=String(v[k]).padStart(2,'0');}
 if(!s){clearInterval(gt);$('count').style.display='none';$('t0').textContent='الوقت خلص';$('t0').nextElementSibling.style.display='none';$('go').style.display='block';}}
 gt=setInterval(tick,1000);tick();
-$('go').onclick=function(){show('gate',false);main.inert=false;$('start').focus();};
-$('start').onclick=function(){
-var left=10;$('t1').nextElementSibling.textContent='الهدية بتتجهز… استني شوية';$('num').textContent=left;$('open').style.display='none';$('timer').style.display='';
-var b=$('box1');b.classList.remove('go');void b.offsetWidth;b.classList.add('go');
-show('m1',true);clearInterval(timer);
-timer=setInterval(function(){left--;$('num').textContent=Math.max(left,0);
-if(left<=0){clearInterval(timer);$('timer').style.display='none';$('t1').nextElementSibling.textContent='الهدية جهزت';var o=$('open');o.style.display='block';o.focus();}},1000);};
 (function(){if(still){return;}
 var c=$('snow'),g=c.getContext('2d'),W,H,p=[],i;
 function size(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
@@ -143,16 +109,14 @@ for(i=0;i<110;i++){p.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()
 (function fall(){g.clearRect(0,0,W,H);g.fillStyle='rgba(255,255,255,.9)';g.shadowColor='rgba(40,70,110,.45)';g.shadowBlur=3;
 p.forEach(function(o){o.y+=o.v;o.a+=.015;o.x+=Math.sin(o.a)*.4;if(o.y>H+5){o.y=-5;o.x=Math.random()*W;}g.beginPath();g.arc(o.x,o.y,o.r,0,7);g.fill();});
 requestAnimationFrame(fall);})();})();
-function boom(){
-if(still){return;}
-var c=$('cf'),g=c.getContext('2d'),W=c.width=window.innerWidth,H=c.height=window.innerHeight,
-cols=['#e63946','#ffd166','#06d6a0','#4cc9f0','#f72585','#ffffff'],p=[],k,f=0;
-for(k=0;k<200;k++){p.push({x:W*(k%2?.25:.75),y:H*.6,vx:(Math.random()-.5)*15,vy:-Math.random()*17-4,g:.28+Math.random()*.2,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[k%6]});}
-(function step(){g.clearRect(0,0,W,H);f++;
-p.forEach(function(o){o.vy+=o.g;o.x+=o.vx;o.y+=o.vy;o.vx*=.99;o.r+=o.vr;g.save();g.translate(o.x,o.y);g.rotate(o.r);g.fillStyle=o.c;g.fillRect(-o.s/2,-o.s/3,o.s,o.s*.6);g.restore();});
-if(f<240){requestAnimationFrame(step);}else{g.clearRect(0,0,W,H);}})();}
-$('open').onclick=function(){show('m1',false);show('m2',true);boom();$('close').focus();};
-$('close').onclick=function(){show('m2',false);$('start').focus();};
+var B=function(t){return Uint8Array.from(atob(t),function(c){return c.charCodeAt(0)})};
+$('go').onclick=function(){$('go').style.display='none';$('lock').style.display='block';$('pw').focus();};
+function unlock(){var w=new TextEncoder().encode($('pw').value.trim().toLowerCase());
+crypto.subtle.importKey('raw',w,'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:B('gEB4ck7eCkMrfAfANzacZw=='),iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})
+.then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:B('+xxWdC/3fmOO9uSF')},k,B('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'))})
+.then(function(d){var p=JSON.parse(new TextDecoder().decode(d)),j=document.createElement('script');$('secret').innerHTML=p[0];j.textContent=p[1];document.body.appendChild(j);$('gate').classList.remove('on');})
+.catch(function(){$('err').textContent='كلمة السر غلط، جربي تاني';});}
+$('ok').onclick=unlock;$('pw').onkeydown=function(e){if(e.key==='Enter')unlock();};
 })();
 </script>
 </body>
